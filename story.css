@@ -1,0 +1,26 @@
+/* Every moving part reads --t (page progress 0..1) and its own window --a..--b. */
+.story { position: absolute; inset: 0; z-index: 30; background: #c9d9d9; overflow: hidden; visibility: hidden; }
+.story-page { position: absolute; inset: 64px 16px 30px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; }
+.story-inner { width: min(100%, calc((var(--sh, 100svh) - 270px) * 1.5)); min-width: min(100%, 300px); display: flex; flex-direction: column; gap: 12px; }
+.story-title { margin: 0; font: italic 400 clamp(26px, 4vw, 44px)/1 "IM Fell English", Georgia, serif; color: #0f0e11; }
+.story-cap { margin: 0; max-width: 85%; padding: 8px 12px; background: #e6f0ef; border: 1.5px solid #0f0e11; box-shadow: 3px 3px 0 rgba(11,10,9,.15); color: #0f0e11; font-size: clamp(12px, 1.3vw, 14px); line-height: 1.5; }
+.story-cap.top { align-self: flex-start; opacity: clamp(0, (var(--t) - .02) * 14, 1); translate: calc((1 - clamp(0, (var(--t) - .02) * 8, 1)) * -40px) 0; }
+.story-cap.bot { align-self: flex-end; opacity: clamp(0, (var(--t) - .45) * 14, 1); translate: calc((1 - clamp(0, (var(--t) - .45) * 8, 1)) * 40px) 0; }
+.story-frame { display: block; width: 100%; aspect-ratio: 3 / 2; border: 2.5px solid #0f0e11; box-shadow: 0 18px 40px -24px rgba(40,25,5,.5); }
+
+.k { --k: clamp(0, calc((var(--t) - var(--a)) / (var(--b) - var(--a))), 1); }
+.draw { stroke-dasharray: 1 2; stroke-dashoffset: calc(1 - var(--k)); opacity: clamp(0, calc(var(--k) * 100), 1); }
+.sweep { stroke-dasharray: calc(var(--len) * var(--k)) 2; opacity: clamp(0, calc(var(--k) * 100), 1); }
+.pop { opacity: clamp(0, calc(var(--k) * 3), 1); transform-box: fill-box; transform-origin: center; scale: var(--k); }
+.slide { translate: calc(var(--dx) * var(--k)) 0; }
+.arc { translate: calc(var(--dx) * var(--k)) calc(var(--h) * -4 * var(--k) * (1 - var(--k))); }
+.spin { rotate: calc(var(--k) * 900deg); }
+.kick { transform-origin: 0 -52px; rotate: calc(var(--k) * -75deg); }
+.slam { transform-origin: var(--cx) var(--cy); scale: calc(2.4 - 1.4 * var(--k)); opacity: clamp(0, calc(var(--k) * 2), 1); }
+.grow { transform-origin: 0 var(--cy); scale: 1 var(--k); }
+.fall { translate: calc(var(--dx) * var(--k) * var(--k)) calc(var(--dy) * var(--k)); opacity: clamp(0, calc(var(--k) * 10), 1); }
+.enter { translate: calc((1 - var(--k)) * 320px) 0; }
+.drop { translate: 0 calc((1 - var(--k)) * -260px); opacity: clamp(0, calc(var(--k) * 10), 1); }
+.bob { animation: bob .45s ease-in-out infinite alternate; }
+@keyframes bob { to { transform: translateY(2px); } }
+@media (prefers-reduced-motion: reduce) { .bob { animation: none; } }
